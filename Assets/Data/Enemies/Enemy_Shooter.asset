@@ -26,7 +26,7 @@ MonoBehaviour:
   telegraphTime: 0.45
   recoveryTime: 0.35
   hurtTime: 0.3
-  tint: {r: 0.56451607, g: 0, b: 1, a: 1}
+  tint: {r: 1, g: 0, b: 0.7016766, a: 1}
   sizeScale: 1
   telegraphSfx: {fileID: 8300000, guid: 0f5e964665884e84682cd0e935a3e02c, type: 3}
   ranged: 1
