@@ -12,5 +12,6 @@ public class LevelBootstrap : MonoBehaviour
 
         // HUD уже підписався в OnEnable, тому стартові числа дійдуть
         coinsChanged.Raise(GameProgress.Coins);
+        
     }
 }
