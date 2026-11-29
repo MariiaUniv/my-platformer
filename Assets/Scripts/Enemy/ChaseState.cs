@@ -45,6 +45,7 @@ public class ChaseState : IState
         bool atLedge = ctx.IsGrounded && ctx.AtEdge();
         bool canAdvance = ctx.DistanceToTarget > ctx.Stats.stopDistance
                           && !ctx.AtWall()
+                          && !ctx.AtHazard()
                           && !atLedge;
 
         if (canAdvance) ctx.Move(ctx.Stats.chaseSpeed);

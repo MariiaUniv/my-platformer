@@ -16,6 +16,7 @@ public class EnemyController : MonoBehaviour
     [Header("Шари")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask damageableLayers;
+    [SerializeField] private LayerMask hazardLayer;     // шипи, лава — те, куди ворог не ступає
 
     [Header("Звук")]
     [SerializeField] private AudioSource audioSource;
@@ -143,6 +144,14 @@ public class EnemyController : MonoBehaviour
     // Перед носком Є перешкода — попереду стіна
     public bool AtWall() =>
         Physics2D.OverlapCircle(wallCheck.position, ProbeRadius, groundLayer);
+
+    // Небезпека попереду: шипи чи лава на рівні ступні, трохи перед носком.
+    // Колайдери небезпек — тригери, а OverlapCircle тригери теж бачить
+    public bool AtHazard()
+    {
+        Vector2 probe = new Vector2(edgeCheck.position.x, groundCheck.position.y + 0.2f);
+        return Physics2D.OverlapCircle(probe, 0.25f, hazardLayer);
+    }
 
     public void PlayTelegraph()
     {

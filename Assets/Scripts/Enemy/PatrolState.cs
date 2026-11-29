@@ -9,7 +9,7 @@ public class PatrolState : IState
     {
         // Спершу розворот, потім рух. Розвертаємось лише стоячи
         // на землі: у повітрі AtEdge() істинний в обидва боки
-        if (ctx.IsGrounded && (ctx.AtEdge() || ctx.AtWall()))
+        if (ctx.IsGrounded && (ctx.AtEdge() || ctx.AtWall() || ctx.AtHazard()))
             ctx.Flip();
 
         ctx.Move(ctx.Stats.patrolSpeed);
